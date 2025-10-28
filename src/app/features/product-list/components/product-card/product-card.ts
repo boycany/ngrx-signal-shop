@@ -3,7 +3,7 @@ import { ProductItemVm } from '../../view-model/product-item.vm';
 import { CurrencyPipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { Ranking } from '../ranking/ranking';
-import { ShopStore } from '../../../../store/shop.store';
+import { ProductListStore } from '../../store/product-list.store';
 
 @Component({
   selector: 'app-product-card',
@@ -12,7 +12,7 @@ import { ShopStore } from '../../../../store/shop.store';
   styleUrl: './product-card.scss',
 })
 export class ProductCard {
-  readonly store = inject(ShopStore);
+  readonly store = inject(ProductListStore);
   readonly product = input.required<ProductItemVm>();
   readonly image = computed(() => `images/${this.product().id}-min.png`);
   readonly isInCart = computed(() => this.product().quantity > 0);

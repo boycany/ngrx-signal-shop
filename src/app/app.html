@@ -1,6 +1,6 @@
 <app-toolbar></app-toolbar>
 <app-product-list></app-product-list>
 <router-outlet />
-@if (store.cartVm().isVisible) {
+@if (store.vm().isCartVisible) {
   <app-cart></app-cart>
 }

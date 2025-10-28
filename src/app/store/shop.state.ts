@@ -1,12 +1,12 @@
 import { ALL_PRODUCTS } from '../data/all-products';
+import { CartQuantities } from '../models/cart-quantities.model';
 import { Product } from '../models/product.model';
 
 export interface ShopState {
   readonly products: Product[];
   readonly searchWord: string;
-  readonly cartQuantities: Record<string, number>;
+  readonly cartQuantities: CartQuantities;
   readonly cartVisible: boolean;
-  readonly taxRate: number;
 }
 
 export type PersistedShopState = Pick<ShopState, 'cartQuantities'>;
@@ -16,5 +16,4 @@ export const initialShopState: ShopState = {
   searchWord: '',
   cartQuantities: {},
   cartVisible: false,
-  taxRate: 0.08,
 };
