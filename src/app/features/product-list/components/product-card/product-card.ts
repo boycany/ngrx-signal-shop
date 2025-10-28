@@ -6,12 +6,12 @@ import { Ranking } from '../ranking/ranking';
 import { ShopStore } from '../../../../store/shop.store';
 
 @Component({
-  selector: 'app-item-card',
+  selector: 'app-product-card',
   imports: [CurrencyPipe, MatButtonModule, Ranking],
-  templateUrl: './item-card.html',
-  styleUrl: './item-card.scss',
+  templateUrl: './product-card.html',
+  styleUrl: './product-card.scss',
 })
-export class ItemCard {
+export class ProductCard {
   readonly store = inject(ShopStore);
   readonly product = input.required<ProductItemVm>();
   readonly image = computed(() => `images/${this.product().id}-min.png`);

@@ -1,5 +1,5 @@
 import { CartItemVm } from '../features/cart/view-model/cart-item.vm';
-import { ProductItemVm } from '../features/items-list/view-model/product-item.vm';
+import { ProductItemVm } from '../features/product-list/view-model/product-item.vm';
 
 export interface ProductListVm {
   readonly productItems: ProductItemVm[];

@@ -1,14 +1,14 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
-import { ItemCard } from './components/item-card/item-card';
+import { ProductCard } from './components/product-card/product-card';
 import { ShopStore } from '../../store/shop.store';
 
 @Component({
-  selector: 'app-items-list',
-  imports: [ItemCard],
-  templateUrl: './items-list.html',
-  styleUrl: './items-list.scss',
+  selector: 'app-product-list',
+  imports: [ProductCard],
+  templateUrl: './product-list.html',
+  styleUrl: './product-list.scss',
 })
-export class ItemsList {
+export class ProductList {
   readonly store = inject(ShopStore);
   // readonly products = computed(() => this.store.productListVm().productItems);
 }
