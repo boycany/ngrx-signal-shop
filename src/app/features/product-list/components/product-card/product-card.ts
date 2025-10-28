@@ -1,18 +1,18 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { ProductItemVm } from '../items-list/view-model/product-item.vm';
-import { CurrencyPipe, NgOptimizedImage } from '@angular/common';
+import { ProductItemVm } from '../../view-model/product-item.vm';
+import { CurrencyPipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { Ranking } from '../ranking/ranking';
-import { ShopStore } from '../../store/shop.store';
+import { ProductListStore } from '../../store/product-list.store';
 
 @Component({
-  selector: 'app-item-card',
+  selector: 'app-product-card',
   imports: [CurrencyPipe, MatButtonModule, Ranking],
-  templateUrl: './item-card.html',
-  styleUrl: './item-card.scss',
+  templateUrl: './product-card.html',
+  styleUrl: './product-card.scss',
 })
-export class ItemCard {
-  readonly store = inject(ShopStore);
+export class ProductCard {
+  readonly store = inject(ProductListStore);
   readonly product = input.required<ProductItemVm>();
   readonly image = computed(() => `images/${this.product().id}-min.png`);
   readonly isInCart = computed(() => this.product().quantity > 0);

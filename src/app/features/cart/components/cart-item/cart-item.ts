@@ -1,8 +1,8 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { CartItemVm } from '../../view-model/cart-item.vm';
 import { CurrencyPipe, NgOptimizedImage } from '@angular/common';
-import { Quantity } from '../../../quantity/quantity';
-import { ShopStore } from '../../../../store/shop.store';
+import { Quantity } from '../quantity/quantity';
+import { CartStore } from '../../store/cart.store';
 
 @Component({
   selector: 'app-cart-item',
@@ -11,7 +11,7 @@ import { ShopStore } from '../../../../store/shop.store';
   styleUrl: './cart-item.scss',
 })
 export class CartItem {
-  readonly store = inject(ShopStore);
+  readonly store = inject(CartStore);
   readonly item = input.required<CartItemVm>();
   readonly image = computed(() => `images/${this.item().id}-min.png`);
 }

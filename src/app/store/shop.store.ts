@@ -7,27 +7,20 @@ import {
   withState,
 } from '@ngrx/signals';
 import { initialShopState, PersistedShopState } from './shop.state';
-import { buildCartVm, buildProductListVm } from './shop-vm.builder';
 import { computed, effect, Signal } from '@angular/core';
 import * as updaters from './shop.updaters';
+import { buildShopVm } from './shop-vm.builder';
 
 export const ShopStore = signalStore(
   {
     providedIn: 'root',
   },
   withState(initialShopState),
-  withComputed((store) => {
-    const { products, searchWord, cartQuantities, taxRate, cartVisible } =
-      store;
-    return {
-      productListVm: computed(() =>
-        buildProductListVm(products(), searchWord(), cartQuantities()),
-      ),
-      cartVm: computed(() =>
-        buildCartVm(products(), cartQuantities(), taxRate(), cartVisible()),
-      ),
-    };
-  }),
+  withComputed((store) => ({
+    vm: computed(() =>
+      buildShopVm(store.cartVisible(), store.cartQuantities()),
+    ),
+  })),
   withMethods((store) => ({
     setSearchWord: (searchWord: string) =>
       patchState(store, updaters.setSearchWord(searchWord)),
