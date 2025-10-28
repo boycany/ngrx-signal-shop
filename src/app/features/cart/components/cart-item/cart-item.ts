@@ -1,7 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { CartItemVm } from '../../view-model/cart-item.vm';
 import { CurrencyPipe, NgOptimizedImage } from '@angular/common';
-import { Quantity } from '../../../quantity/quantity';
+import { Quantity } from '../quantity/quantity';
 import { ShopStore } from '../../../../store/shop.store';
 
 @Component({

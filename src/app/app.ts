@@ -1,8 +1,8 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Toolbar } from './components/toolbar/toolbar';
-import { ItemsList } from './components/items-list/items-list';
-import { Cart } from './components/cart/cart';
+import { ItemsList } from './features/items-list/items-list';
+import { Cart } from './features/cart/cart';
 import { ShopStore } from './store/shop.store';
 
 @Component({

@@ -1,5 +1,5 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
-import { ItemCard } from '../item-card/item-card';
+import { ItemCard } from './components/item-card/item-card';
 import { ShopStore } from '../../store/shop.store';
 
 @Component({
